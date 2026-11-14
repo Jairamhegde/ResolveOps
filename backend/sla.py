@@ -34,7 +34,7 @@ def escalate_active_tickets():
 
     try:
         now = datetime.now(timezone.utc)
-        tickets = db.query(Ticket).filter(Ticket.status == 'active').all()
+        tickets = db.query(Ticket).filter(Ticket.status == 'active' ,Ticket.flag == "none" ,Ticket.needs_review == False).all()
         escalated_ids = []
 
         for ticket in tickets:

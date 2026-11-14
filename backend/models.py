@@ -7,16 +7,13 @@ from sqlalchemy import Column, String, Integer, Text, ForeignKey, DateTime, Chec
 from backend.database import Base
 from backend.schemas import Flag
 
-
 def utc_now_naive():
     """Current UTC time without tzinfo, for Postgres `timestamp` (without time zone) columns."""
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
-
 def utc_now():
     """Current UTC time with tzinfo, for Postgres `timestamptz` columns."""
     return datetime.now(timezone.utc)
-
 
 class User(Base):
     __tablename__ = "user_details"
@@ -24,7 +21,6 @@ class User(Base):
     name = Column(String(100), nullable=False)
     email = Column(Text, nullable=False, unique=True)
     password_hash = Column(String(255))
-
 
 class Ticket(Base):
     __tablename__ = "ticket"
@@ -51,7 +47,6 @@ class Ticket(Base):
     flag = Column(String(50), nullable=False, default=Flag.none.value, server_default=text("'none'"))
     needs_review = Column(Boolean, nullable=False, default=False, server_default=text("false"))
 
-
 class Admin(Base):
     __tablename__ = "admin"
     id = Column(Integer, primary_key=True)
@@ -59,7 +54,6 @@ class Admin(Base):
     email = Column(String(100), nullable=False, unique=True)
     role = Column(String(100), server_default=text("'it support'"))
     password_hash = Column(String(255))
-
 
 class GitRequest(BaseModel):
     repository: Dict[str, Any]
