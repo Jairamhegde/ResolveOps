@@ -9,8 +9,7 @@ Employees file issues with a slash command. Gemini classifies, prioritizes, and 
 | | |
 |---|---|
 | **Dashboard** | [ResolveOps](https://resolveops-1.onrender.com) (the demo login is filled in, just click **Sign in**) |
-| **Backend** | [Health check](https://resolveops.onrender.com/api/health) |
-| **Slack** | [Join the Slack workspace](https://join.slack.com/t/solver-g678160/shared_invite/zt-47kxbtf9z-je55g8UYaiSfeaDa2xQCLQ) and try `/helpdesk my laptop won't connect to wifi` |
+ 
 
 > Free-tier Render host: open the health check first to wake the backend up (~30s cold start).
 
